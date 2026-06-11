@@ -78,25 +78,46 @@ perceive → reason → audit → (repair if failed) → recommend_strategy
 
 Five tools (`perceive`, `reason`, `audit`, `repair`, `recommend_strategy`) are defined with JSON schemas. On audit failure, the agent inspects the failure type and attempts a targeted repair (e.g., add missing evidence, remove hallucinated modality) before returning.
 
+## Multimodal Soft-Prompt Injection
+
+Fusion tokens are projected into the LLM hidden space via a 2-layer `MMProjector` MLP and prepended to text token embeddings:
+
+```
+inputs_embeds = [MMProjector(fusion_tokens) ; Embed(tokenizer(prompt + target))]
+```
+
+During training, multimodal prefix positions and the text prompt are masked in the label tensor (`IGNORE_INDEX`); loss is applied only on the structured JSON target tokens. This follows the LLaVA / Video-LLaMA pattern: frozen perception encoders, trainable bridge + LLM adapters.
+
 ## Training Strategy
 
 Full fine-tuning of a 7B multimodal LM is expensive. EmotionGPT freezes pretrained encoders and trains:
 
-1. Fusion projection layers (multimodal → LM hidden size)
-2. LoRA adapters on the LM
+1. `ParallelFusion` projection + cross-attention layers
+2. `MMProjector` (fusion dim → Qwen hidden size)
+3. 4-bit QLoRA on Qwen2.5 (`q/k/v/o_proj` + `gate/up/down_proj`)
 
-Loss is standard causal LM on structured JSON targets, with prompt tokens masked (`IGNORE_INDEX`). A `_ProxyLM` enables the training loop to run on CPU for integration tests; swap in Qwen2.5 + PEFT on GPU for real fine-tuning.
+| Config | Hardware | LLM | LoRA rank | batch × accum |
+|--------|----------|-----|-----------|---------------|
+| `train_local_4080.yaml` | RTX 4080 16GB | Qwen2.5-1.5B | 8 | 1 × 8 |
+| `train_cloud_a100.yaml` | A100 40GB+ | Qwen2.5-7B | 16 | 2 × 4 |
+
+Loss is standard causal LM on structured JSON targets from MELD/IEMOCAP labels. A `--smoke` path uses a tiny proxy LM on CPU for CI without GPU dependencies.
 
 ## Evaluation
 
-Beyond label accuracy, EmotionGPT measures **reasoning quality**:
+**Primary MER metrics** (on MELD/IEMOCAP test split):
+
+- **WAR** — weighted accuracy (overall accuracy)
+- **UAR** — unweighted accuracy (macro per-class recall)
+- **weighted-F1** — class-weighted F1
+
+**Auditable reasoning metrics** (differentiator):
 
 - Audit pass rate and evidence coverage
 - Modality hallucination rate
 - OOV routing accuracy
-- Optional LLM-as-judge rubric scores
 
-This supports iterative improvement of the rationale template, auditor rules, and fusion design—not just recognition F1.
+Run: `python experiments/run_benchmark.py --split test`
 
 ## Related Work
 

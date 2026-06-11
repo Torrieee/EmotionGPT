@@ -76,11 +76,21 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-### Optional: pretrained backbones (GPU)
+### GPU training / inference
 
 ```bash
-pip install transformers peft accelerate soundfile pyyaml
+pip install -e ".[train]"
+python scripts/prepare_meld.py --synthetic   # dev manifest (no MELD download)
 python demo/run_pipeline.py --profile happy --config configs/pretrained.yaml
+
+# RTX 4080: Qwen2.5-1.5B + 4-bit QLoRA
+python -m emotiongpt.training.train_adapter --config configs/train_local_4080.yaml
+
+# Cloud A100: Qwen2.5-7B + 4-bit QLoRA
+python -m emotiongpt.training.train_adapter --config configs/train_cloud_a100.yaml
+
+# CPU smoke training (CI, no GPU)
+python -m emotiongpt.training.train_adapter --smoke
 ```
 
 ## Usage
@@ -107,14 +117,11 @@ python demo/run_agent.py --profile angry
 # Evaluation harness
 python demo/run_eval.py
 
-# Train fusion adapter (CPU proxy LM or real weights)
-python -m emotiongpt.training.train_adapter
+# Prepare MELD manifest + benchmark
+python scripts/prepare_meld.py --synthetic
+python experiments/run_benchmark.py --split test
 
-# Generate example media files, then run on disk
-python scripts/prepare_examples.py
-python demo/run_real_sample.py --profile happy
-
-# Ablation experiments
+# Ablation experiments (synthetic or manifest-backed)
 python experiments/run_ablation.py
 ```
 
@@ -148,12 +155,13 @@ python experiments/run_ablation.py
 │   ├── fusion/           # Temporal alignment + cross-modal fusion
 │   ├── rationale/        # Three-stage JSON + auditor
 │   ├── longtail/         # Open-vocabulary emotion space
-│   ├── training/         # Adapter + LoRA trainer
-│   ├── eval/             # Harness + LLM-as-judge
+│   ├── models/           # MMProjector (fusion -> LLM soft prompts)
+│   ├── training/         # QLoRA + smoke trainer
+│   ├── eval/             # Harness + MER metrics (WAR/UAR/F1)
 │   ├── agent/            # ReAct agent + tools
-│   └── data/             # Synthetic samples + media I/O
-├── configs/              # default.yaml, pretrained.yaml
-├── data/                 # emotion_vocab.csv (~1.2k words)
+│   └── data/             # MELD/IEMOCAP loaders + synthetic
+├── configs/              # default, pretrained, train_local_4080, train_cloud_a100
+├── data/                 # emotion_vocab.csv, meld/manifest.json
 ├── demo/                 # Runnable demos
 ├── tests/                # Smoke tests
 ├── experiments/          # Ablation scripts + results
@@ -167,20 +175,27 @@ The evaluation harness (`emotiongpt/eval/harness.py`) reports:
 
 | Metric | Description |
 |--------|-------------|
+| `WAR` | Weighted accuracy (overall classification accuracy) |
+| `UAR` | Unweighted accuracy (macro-averaged per-class recall) |
+| `weighted_f1` | Class-weighted F1 on emotion labels |
 | `audit_pass_rate` | Fraction of rationales passing `audit_rationale()` |
 | `evidence_coverage` | Recognised emotions with at least one evidence item |
 | `hallucination_rate` | Evidence citing modalities not present in input |
-| `recognition_f1` | Macro-F1 on emotion labels |
 | `oov_routing_accuracy` | Correct prototype assignment for OOV words |
 
 An optional `LLMJudge` scores rationale quality on a rubric (coherence, evidence grounding, strategy usefulness). Failure modes are catalogued in [docs/failure_taxonomy.md](docs/failure_taxonomy.md).
 
+## Training architecture
+
+Frozen ViViT/WavLM/OpenFace/text encoders → trainable fusion + `MMProjector` → **soft-prompt prefix** prepended to Qwen `inputs_embeds` → 4-bit QLoRA on attention + MLP layers. Loss is causal LM on structured JSON targets with prompt tokens masked.
+
 ## Roadmap
 
-- [ ] Enable `use_pretrained: true` on GPU for ViViT / WavLM / Qwen2.5 end-to-end inference
-- [ ] Fine-tune fusion adapter + LoRA on MER-Caption+ or custom labelled data
-- [ ] Replace synthetic eval set with 50+ real MER samples for meaningful ablation
-- [ ] Publish benchmark numbers on MER-UniBench-style tasks
+- [x] Multimodal soft-prompt injection + QLoRA training path
+- [x] MELD manifest loader + WAR/UAR/F1 benchmark harness
+- [ ] Full MELD video download + ffmpeg audio extraction pipeline
+- [ ] IEMOCAP manifest + benchmark numbers on cloud A100
+- [ ] MER-UniBench / MER-Caption+ evaluation
 
 ## Acknowledgements
 

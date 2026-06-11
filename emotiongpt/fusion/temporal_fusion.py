@@ -77,7 +77,6 @@ class ParallelFusion(nn.Module):
             self.proj[key] = layer
         return self.proj[key]
 
-    @torch.no_grad()
     def forward(self, encoded: List[EncoderOutput]) -> FusedModalities:
         aligned: Dict[str, torch.Tensor] = {}
         for enc in encoded:

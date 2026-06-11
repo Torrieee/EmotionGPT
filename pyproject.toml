@@ -28,6 +28,15 @@ dependencies = [
 pretrained = [
     "transformers>=4.49",
     "peft>=0.10",
+    "bitsandbytes>=0.43",
+    "accelerate>=0.30",
+    "soundfile",
+    "pyyaml",
+]
+train = [
+    "transformers>=4.49",
+    "peft>=0.10",
+    "bitsandbytes>=0.43",
     "accelerate>=0.30",
     "soundfile",
     "pyyaml",

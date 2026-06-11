@@ -51,6 +51,32 @@ def load_subtitle(path: str) -> str:
     return Path(path).read_text(encoding="utf-8").strip()
 
 
+def save_sample_media(sample: MultimodalSample, out_dir: str) -> dict:
+    """Persist a MultimodalSample to disk; return file paths."""
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    paths = {}
+    if sample.video is not None:
+        p = str(Path(out_dir) / "video.pt")
+        save_video_tensor(p, sample.video if isinstance(sample.video, torch.Tensor)
+                          else torch.as_tensor(sample.video))
+        paths["video"] = p
+    if sample.audio is not None:
+        p = str(Path(out_dir) / "audio.wav")
+        aud = sample.audio if isinstance(sample.audio, torch.Tensor) else torch.as_tensor(sample.audio)
+        save_wav(p, aud)
+        paths["audio"] = p
+    if sample.face is not None:
+        p = str(Path(out_dir) / "openface.csv")
+        face = sample.face if isinstance(sample.face, torch.Tensor) else torch.as_tensor(sample.face)
+        save_openface_csv(p, face)
+        paths["face"] = p
+    if sample.subtitle is not None:
+        p = str(Path(out_dir) / "subtitle.txt")
+        save_subtitle(p, sample.subtitle)
+        paths["subtitle"] = p
+    return paths
+
+
 def build_sample_from_files(
     video_pt: str = None,
     audio_wav: str = None,

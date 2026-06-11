@@ -1,18 +1,14 @@
-"""Training dataset: synthetic multimodal samples -> structured JSON targets.
+"""Training datasets: synthetic (smoke), MELD, IEMOCAP."""
 
-For a full run, replace ``_SYNTHETIC`` with real MER samples.  The schema and
-collate logic stay the same.
-"""
-
-import json
+import os
 from dataclasses import dataclass
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import torch
 
 from ..pipeline import MultimodalSample
-from ..rationale import StructuredRationale, EvidenceItem
 from ..data.synthetic import make_sample
+from ..data.rationale_targets import profile_to_target_json, gold_json_from_sample
 
 
 @dataclass
@@ -20,40 +16,7 @@ class TrainExample:
     sample: MultimodalSample
     profile: str
     target_json: str
-
-
-def _profile_to_target(profile: str) -> str:
-    """Deterministic gold JSON for synthetic training labels."""
-    targets = {
-        "happy": StructuredRationale(
-            recognition=["happy", "positive"],
-            evidence=[
-                EvidenceItem("happy", "face", "cheek raiser AU06 active"),
-                EvidenceItem("positive", "text", "positive subtitle cues"),
-                EvidenceItem("happy", "audio", "elevated vocal energy"),
-            ],
-            strategy="Mirror the positive tone and keep the interaction encouraging.",
-        ),
-        "sad": StructuredRationale(
-            recognition=["sad", "negative"],
-            evidence=[
-                EvidenceItem("sad", "face", "inner-brow raiser AU01 active"),
-                EvidenceItem("negative", "text", "negative/uncertainty subtitle cues"),
-            ],
-            strategy="Acknowledge the feeling and offer supportive options.",
-        ),
-        "angry": StructuredRationale(
-            recognition=["angry", "negative"],
-            evidence=[
-                EvidenceItem("angry", "face", "brow lowerer AU04 active"),
-                EvidenceItem("negative", "text", "negative subtitle cues"),
-                EvidenceItem("angry", "audio", "elevated vocal energy"),
-            ],
-            strategy="De-escalate: acknowledge frustration before proposing solutions.",
-        ),
-    }
-    r = targets.get(profile, targets["happy"])
-    return json.dumps(r.to_dict(), ensure_ascii=False)
+    gold_label: Optional[str] = None
 
 
 _PROFILES = ["happy", "sad", "angry", "happy", "sad", "angry",
@@ -61,8 +24,11 @@ _PROFILES = ["happy", "sad", "angry", "happy", "sad", "angry",
 
 
 class EmotionTrainDataset(torch.utils.data.Dataset):
+    """Synthetic dataset for CPU smoke training."""
+
     def __init__(self, profiles: List[str] = None):
         self.profiles = profiles or _PROFILES
+        self.source = "synthetic"
 
     def __len__(self):
         return len(self.profiles)
@@ -72,8 +38,51 @@ class EmotionTrainDataset(torch.utils.data.Dataset):
         return TrainExample(
             sample=make_sample(profile, seed=idx),
             profile=profile,
-            target_json=_profile_to_target(profile),
+            target_json=profile_to_target_json(profile),
+            gold_label=profile,
         )
+
+
+class ManifestTrainDataset(torch.utils.data.Dataset):
+    """MELD or IEMOCAP manifest-backed dataset."""
+
+    def __init__(self, dataset: str = "meld", split: str = "train",
+                 manifest_path: Optional[str] = None):
+        self.dataset = dataset
+        self.split = split
+        if dataset == "iemocap":
+            from ..data.iemocap import IEMOCAPDataset, default_manifest_path
+            path = manifest_path or default_manifest_path()
+            self._inner = IEMOCAPDataset(path, split=split)
+        else:
+            from ..data.meld import MELDDataset, default_manifest_path
+            path = manifest_path or default_manifest_path()
+            self._inner = MELDDataset(path, split=split)
+        self.source = dataset
+
+    def __len__(self):
+        return len(self._inner)
+
+    def __getitem__(self, idx: int) -> TrainExample:
+        sample, target, label = self._inner[idx]
+        return TrainExample(
+            sample=sample,
+            profile=label,
+            target_json=target,
+            gold_label=label,
+        )
+
+
+def build_train_dataset(config: dict) -> torch.utils.data.Dataset:
+    dcfg = config.get("data", {})
+    source = dcfg.get("source", "synthetic")
+    if source == "synthetic":
+        return EmotionTrainDataset(dcfg.get("profiles"))
+    return ManifestTrainDataset(
+        dataset=source,
+        split=dcfg.get("split", "train"),
+        manifest_path=dcfg.get("manifest_path"),
+    )
 
 
 def collate_batch(examples: List[TrainExample]) -> Dict:
@@ -81,4 +90,5 @@ def collate_batch(examples: List[TrainExample]) -> Dict:
         "samples": [e.sample for e in examples],
         "profiles": [e.profile for e in examples],
         "target_jsons": [e.target_json for e in examples],
+        "gold_labels": [e.gold_label for e in examples],
     }

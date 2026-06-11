@@ -27,13 +27,18 @@ longtail:
   embed_dim: 128
   seed: 42
 
+data:
+  source: synthetic
+
 training:
+  qlora: false
   lora_rank: 8
   lora_alpha: 16
   learning_rate: 1.0e-4
   epochs: 3
   batch_size: 2
   max_seq_len: 512
+  grad_accum: 4
   output_dir: "checkpoints"
 
 agent:

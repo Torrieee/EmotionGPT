@@ -1,0 +1,63 @@
+# Cloud A100 (40GB+): Qwen2.5-7B + 4-bit QLoRA + full MELD manifest
+
+model:
+  llm: "Qwen2.5-7B-Instruct"
+  visual_encoder: "ViViT"
+  acoustic_encoder: "WavLM"
+  face_encoder: "OpenFace"
+  text_encoder: "Subtitle"
+  vivit_id: "google/vivit-b-16x2-kinetics400"
+  wavlm_id: "microsoft/wavlm-base-plus"
+  text_id: "sentence-transformers/all-MiniLM-L6-v2"
+  llm_id: "Qwen/Qwen2.5-7B-Instruct"
+  llm_hidden_size: 3584
+  use_pretrained: true
+  common_dim: 768
+  fusion_tokens: 8
+
+align:
+  target_len: 16
+  method: "linear"
+
+data:
+  source: "meld"
+  split: "train"
+  manifest_path: "data/meld/manifest.json"
+
+training:
+  qlora: true
+  load_in_4bit: true
+  bf16: true
+  gradient_checkpointing: true
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  learning_rate: 1.0e-4
+  epochs: 5
+  batch_size: 2
+  grad_accum: 4
+  max_seq_len: 768
+  max_new_tokens: 512
+  warmup_ratio: 0.05
+  output_dir: "checkpoints/cloud_a100"
+
+longtail:
+  emotion_wheel_csv: "data/emotion_vocab.csv"
+  num_clusters: 24
+  embed_dim: 128
+  seed: 42
+
+agent:
+  max_steps: 5
+  repair_on_fail: true
+
+eval:
+  output_dir: "eval_results"

@@ -101,10 +101,34 @@ def test_real_sample_from_files():
 def test_training_one_step():
     from emotiongpt.training import AdapterTrainer
     from emotiongpt.training.dataset import EmotionTrainDataset, collate_batch
-    trainer = AdapterTrainer(_cfg())
+    trainer = AdapterTrainer(_cfg(), smoke=True)
     batch = collate_batch([EmotionTrainDataset()[0]])
     loss = trainer.train_step(batch)
     assert loss >= 0.0
+
+
+def test_mm_projector_shape():
+    import torch
+    from emotiongpt.models.mm_projector import MMProjector
+    proj = MMProjector(input_dim=768, llm_hidden=1536)
+    x = torch.randn(32, 768)
+    y = proj(x)
+    assert y.shape == (32, 1536)
+
+
+def test_meld_manifest_dataset():
+    import os
+    manifest = os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "data", "meld", "manifest.json")
+    if not os.path.isfile(manifest):
+        return
+    from emotiongpt.data.meld import MELDDataset
+    ds = MELDDataset(manifest, split="train")
+    assert len(ds) > 0
+    sample, target, label = ds[0]
+    assert sample.subtitle is not None
+    assert "recognition" in target
+    assert label
 
 
 def _run_all():

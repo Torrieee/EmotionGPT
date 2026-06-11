@@ -14,6 +14,8 @@ env/
 
 # Checkpoints & logs (keep small reports, ignore large weights)
 checkpoints/*.pt
+checkpoints/train_log.jsonl
+checkpoints/lora_adapter/
 !checkpoints/train_report.json
 *.ckpt
 *.safetensors
@@ -27,7 +29,11 @@ eval_results/*.md
 # Data caches
 .cache/
 huggingface/
-models/
+# Repo-root downloaded weights only (keep emotiongpt/models package)
+/models/
+data/meld/raw/
+data/meld/clips/
+data/iemocap/clips/
 
 # IDE / OS
 .idea/

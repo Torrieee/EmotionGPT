@@ -2,18 +2,22 @@
   "history": [
     {
       "epoch": 1,
-      "loss": 5.5865
+      "loss": 5.421
     },
     {
       "epoch": 2,
-      "loss": 1.8401
+      "loss": 1.8093
     },
     {
       "epoch": 3,
-      "loss": 1.2584
+      "loss": 1.2216
     }
   ],
   "checkpoint": "checkpoints\\adapter_final.pt",
+  "lora_enabled": false,
+  "smoke": true,
+  "trainable_params": 21411584,
+  "data_source": "synthetic",
   "audit_metrics": {
     "audit_pass_rate": 1.0,
     "n": 3,

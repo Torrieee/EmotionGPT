@@ -1,0 +1,195 @@
+{
+  "dataset": "meld",
+  "synthetic": true,
+  "samples": [
+    {
+      "sample_id": "syn_train_anger_0",
+      "emotion": "anger",
+      "subtitle": "No. I told you not to do that. This is terrible.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_anger_0\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_anger_0\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_anger_0\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_disgust_0",
+      "emotion": "disgust",
+      "subtitle": "Ugh, that is just bad, I can't stand it.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_disgust_0\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_disgust_0\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_disgust_0\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_fear_0",
+      "emotion": "fear",
+      "subtitle": "I don't have experience in this area.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_fear_0\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_fear_0\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_fear_0\\openface.csv",
+      "split": "test"
+    },
+    {
+      "sample_id": "syn_train_joy_1",
+      "emotion": "joy",
+      "subtitle": "This is great, I really love how this turned out, thank you!",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_joy_1\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_joy_1\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_joy_1\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_neutral_1",
+      "emotion": "neutral",
+      "subtitle": "I don't have experience in this area.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_neutral_1\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_neutral_1\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_neutral_1\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_sadness_1",
+      "emotion": "sadness",
+      "subtitle": "I don't know, I feel like I failed and it makes me sad.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_sadness_1\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_sadness_1\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_sadness_1\\openface.csv",
+      "split": "test"
+    },
+    {
+      "sample_id": "syn_train_surprise_2",
+      "emotion": "surprise",
+      "subtitle": "Wait, what? I did not expect that at all!",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_surprise_2\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_surprise_2\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_surprise_2\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_anger_2",
+      "emotion": "anger",
+      "subtitle": "No. I told you not to do that. This is terrible.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_anger_2\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_anger_2\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_anger_2\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_disgust_2",
+      "emotion": "disgust",
+      "subtitle": "Ugh, that is just bad, I can't stand it.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_disgust_2\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_disgust_2\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_disgust_2\\openface.csv",
+      "split": "test"
+    },
+    {
+      "sample_id": "syn_train_fear_3",
+      "emotion": "fear",
+      "subtitle": "I don't have experience in this area.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_fear_3\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_fear_3\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_fear_3\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_joy_3",
+      "emotion": "joy",
+      "subtitle": "This is great, I really love how this turned out, thank you!",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_joy_3\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_joy_3\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_joy_3\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_neutral_3",
+      "emotion": "neutral",
+      "subtitle": "I don't have experience in this area.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_neutral_3\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_neutral_3\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_neutral_3\\openface.csv",
+      "split": "test"
+    },
+    {
+      "sample_id": "syn_train_sadness_4",
+      "emotion": "sadness",
+      "subtitle": "I don't know, I feel like I failed and it makes me sad.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_sadness_4\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_sadness_4\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_sadness_4\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_surprise_4",
+      "emotion": "surprise",
+      "subtitle": "Wait, what? I did not expect that at all!",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_surprise_4\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_surprise_4\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_surprise_4\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_anger_4",
+      "emotion": "anger",
+      "subtitle": "No. I told you not to do that. This is terrible.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_anger_4\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_anger_4\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_anger_4\\openface.csv",
+      "split": "test"
+    },
+    {
+      "sample_id": "syn_train_disgust_5",
+      "emotion": "disgust",
+      "subtitle": "Ugh, that is just bad, I can't stand it.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_disgust_5\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_disgust_5\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_disgust_5\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_fear_5",
+      "emotion": "fear",
+      "subtitle": "I don't have experience in this area.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_fear_5\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_fear_5\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_fear_5\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_joy_5",
+      "emotion": "joy",
+      "subtitle": "This is great, I really love how this turned out, thank you!",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_joy_5\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_joy_5\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_joy_5\\openface.csv",
+      "split": "test"
+    },
+    {
+      "sample_id": "syn_train_neutral_6",
+      "emotion": "neutral",
+      "subtitle": "I don't have experience in this area.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_neutral_6\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_neutral_6\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\train_neutral_6\\openface.csv",
+      "split": "train"
+    },
+    {
+      "sample_id": "syn_dev_sadness_6",
+      "emotion": "sadness",
+      "subtitle": "I don't know, I feel like I failed and it makes me sad.",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_sadness_6\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_sadness_6\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\dev_sadness_6\\openface.csv",
+      "split": "dev"
+    },
+    {
+      "sample_id": "syn_test_surprise_6",
+      "emotion": "surprise",
+      "subtitle": "Wait, what? I did not expect that at all!",
+      "video": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_surprise_6\\video.pt",
+      "audio": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_surprise_6\\audio.wav",
+      "face": "E:\\Desktop\\LLM_Intern_Project\\GitHub\\data\\meld\\clips\\test_surprise_6\\openface.csv",
+      "split": "test"
+    }
+  ]
+}
