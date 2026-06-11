@@ -1,0 +1,33 @@
+{
+  "good": {
+    "recognition": [
+      "happy",
+      "surprise"
+    ],
+    "audit_ok": true,
+    "issues": [],
+    "coverage": 1.0
+  },
+  "broken_chain": {
+    "recognition": [
+      "happy",
+      "fear"
+    ],
+    "audit_ok": false,
+    "issues": [
+      "stage 3 empty: no strategy suggestion",
+      "unsupported claim: 'fear' has no evidence (stage1->stage2 broken)"
+    ],
+    "coverage": 0.5
+  },
+  "hallucinated_modality": {
+    "recognition": [
+      "angry"
+    ],
+    "audit_ok": false,
+    "issues": [
+      "invalid modality 'smell' for evidence on 'angry'"
+    ],
+    "coverage": 1.0
+  }
+}

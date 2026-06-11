@@ -1,0 +1,45 @@
+{
+  "profile": "sad",
+  "recognition": [
+    "sad",
+    "negative"
+  ],
+  "evidence": [
+    {
+      "emotion": "sad",
+      "modality": "face",
+      "observation": "strongest action unit: inner-brow raiser (AU01)"
+    },
+    {
+      "emotion": "negative",
+      "modality": "text",
+      "observation": "subtitle sentiment: 2 negative/uncertainty cue(s)"
+    },
+    {
+      "emotion": "sad",
+      "modality": "audio",
+      "observation": "vocal energy RMS=0.030 (calm)"
+    },
+    {
+      "emotion": "sad",
+      "modality": "video",
+      "observation": "inter-frame motion=0.016 (static)"
+    }
+  ],
+  "strategy": "Acknowledge the feeling, slow down, and offer supportive options.",
+  "audit_ok": true,
+  "audit_coverage": 1.0,
+  "encoders": {
+    "audio": "fallback",
+    "video": "fallback",
+    "face": "fallback",
+    "text": "fallback"
+  },
+  "backend": "rule-reasoner",
+  "input_files": {
+    "audio": "examples/sad/audio.wav",
+    "face": "examples/sad/openface.csv",
+    "video": "examples/sad/video.pt",
+    "subtitle": "examples/sad/subtitle.txt"
+  }
+}

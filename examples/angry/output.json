@@ -1,0 +1,45 @@
+{
+  "profile": "angry",
+  "recognition": [
+    "negative",
+    "angry"
+  ],
+  "evidence": [
+    {
+      "emotion": "angry",
+      "modality": "face",
+      "observation": "strongest action unit: lid tightener (AU07)"
+    },
+    {
+      "emotion": "negative",
+      "modality": "text",
+      "observation": "subtitle sentiment: 3 negative/uncertainty cue(s)"
+    },
+    {
+      "emotion": "negative",
+      "modality": "audio",
+      "observation": "vocal energy RMS=0.142 (elevated)"
+    },
+    {
+      "emotion": "negative",
+      "modality": "video",
+      "observation": "inter-frame motion=0.016 (static)"
+    }
+  ],
+  "strategy": "Validate the concern, reduce pressure, and clarify expectations.",
+  "audit_ok": true,
+  "audit_coverage": 1.0,
+  "encoders": {
+    "audio": "fallback",
+    "video": "fallback",
+    "face": "fallback",
+    "text": "fallback"
+  },
+  "backend": "rule-reasoner",
+  "input_files": {
+    "audio": "examples/angry/audio.wav",
+    "face": "examples/angry/openface.csv",
+    "video": "examples/angry/video.pt",
+    "subtitle": "examples/angry/subtitle.txt"
+  }
+}

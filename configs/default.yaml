@@ -1,0 +1,44 @@
+# EmotionGPT configuration
+# Set use_pretrained: true + install transformers/peft to use real backbones.
+
+model:
+  llm: "Qwen2.5-7B-Instruct"
+  visual_encoder: "ViViT"
+  acoustic_encoder: "WavLM"
+  face_encoder: "OpenFace"
+  text_encoder: "Subtitle"
+
+  vivit_id: "google/vivit-b-16x2-kinetics400"
+  wavlm_id: "microsoft/wavlm-base-plus"
+  text_id:  "sentence-transformers/all-MiniLM-L6-v2"
+  llm_id:   "Qwen/Qwen2.5-7B-Instruct"
+
+  use_pretrained: false
+  common_dim: 768
+  fusion_tokens: 8
+
+align:
+  target_len: 16
+  method: "linear"
+
+longtail:
+  emotion_wheel_csv: "data/emotion_vocab.csv"
+  num_clusters: 24
+  embed_dim: 128
+  seed: 42
+
+training:
+  lora_rank: 8
+  lora_alpha: 16
+  learning_rate: 1.0e-4
+  epochs: 3
+  batch_size: 2
+  max_seq_len: 512
+  output_dir: "checkpoints"
+
+agent:
+  max_steps: 5
+  repair_on_fail: true
+
+eval:
+  output_dir: "eval_results"

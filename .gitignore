@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# Checkpoints & logs (keep small reports, ignore large weights)
+checkpoints/*.pt
+!checkpoints/train_report.json
+*.ckpt
+*.safetensors
+logs/
+
+# Eval outputs (keep one example in examples/)
+eval_results/*.json
+eval_results/*.md
+!examples/
+
+# Data caches
+.cache/
+huggingface/
+models/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.key

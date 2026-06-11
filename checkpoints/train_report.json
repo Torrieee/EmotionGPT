@@ -1,0 +1,22 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 5.5865
+    },
+    {
+      "epoch": 2,
+      "loss": 1.8401
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2584
+    }
+  ],
+  "checkpoint": "checkpoints\\adapter_final.pt",
+  "audit_metrics": {
+    "audit_pass_rate": 1.0,
+    "n": 3,
+    "passed": 3
+  }
+}
