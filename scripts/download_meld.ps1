@@ -23,9 +23,9 @@ $TarPath = Join-Path $RawDir "MELD.Raw.tar.gz"
 $Extracted = Join-Path $RawDir "MELD.Raw"
 if (-not (Test-Path $Extracted)) {
     if (-not (Test-Path $TarPath)) {
-        Write-Host "Downloading MELD.Raw.tar.gz (~1.3GB, may take several minutes)..."
+        Write-Host "Downloading MELD.Raw.tar.gz (~10.1GB, resumable)..."
         $url = "https://huggingface.co/datasets/declare-lab/MELD/resolve/main/MELD.Raw.tar.gz"
-        Invoke-WebRequest -Uri $url -OutFile $TarPath -UseBasicParsing
+        curl.exe -L --retry 5 --retry-delay 10 -C - -o $TarPath $url
     }
     Write-Host "Extracting $TarPath ..."
     tar -xzf $TarPath -C $RawDir
